@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeus17688 - Minecraft</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Animado */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(76, 175, 80, 0.05) 30%, rgba(76, 175, 80, 0.05) 70%, transparent 70%),
+                linear-gradient(-45deg, transparent 30%, rgba(33, 150, 243, 0.05) 30%, rgba(33, 150, 243, 0.05) 70%, transparent 70%);
+            background-size: 100px 100px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Landing Page */
+        #landing-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        #landing-page h1 {
+            font-size: 1.8em;
+            color: #4CAF50;
+            text-shadow: 
+                0 0 10px rgba(76, 175, 80, 0.8),
+                0 0 20px rgba(76, 175, 80, 0.6),
+                0 0 30px rgba(76, 175, 80, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Tela de Carregamento */
+        #loading-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        #loading-screen h1 {
+            font-size: 1.5em;
+            color: #4CAF50;
+            text-shadow: 
+                0 0 10px rgba(76, 175, 80, 0.8),
+                0 0 20px rgba(76, 175, 80, 0.6),
+                0 0 30px rgba(76, 175, 80, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .loading-bar {
+            width: 400px;
+            height: 40px;
+            background: #1a1a1a;
+            border: 4px solid #4CAF50;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 
+                0 0 20px rgba(76, 175, 80, 0.5),
+                inset 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, 
+                #4CAF50 0%, 
+                #8BC34A 25%, 
+                #4CAF50 50%, 
+                #8BC34A 75%, 
+                #4CAF50 100%);
+            background-size: 200% 100%;
+            animation: loading 2s ease-in-out forwards, shimmer 1.5s linear infinite;
+        }
+
+        @keyframes loading {
+            to { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Menu Principal */
+        #main-menu {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            color: #4CAF50;
+            text-shadow: 
+                4px 4px 0 #2E7D32,
+                0 0 30px rgba(76, 175, 80, 0.8);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            border: 4px solid #2E7D32;
+            padding: 25px 50px;
+            font-size: 0.9em;
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 
+                0 8px 0 #2E7D32,
+                0 0 30px rgba(76, 175, 80, 0.5);
+            position: relative;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 13px 0 #2E7D32,
+                0 0 40px rgba(76, 175, 80, 0.8);
+        }
+
+        .menu-btn:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 4px 0 #2E7D32,
+                0 0 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-subtitle {
+            font-size: 0.5em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* Página do Username */
+        .display-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .display-box {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 5px solid #4CAF50;
+            padding: 50px 70px;
+            box-shadow: 
+                0 0 50px rgba(76, 175, 80, 0.6),
+                inset 0 0 30px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .display-box::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A, #4CAF50);
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.5;
+        }
+
+        .display-text {
+            font-size: 1.3em;
+            color: #4CAF50;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.8);
+            user-select: all;
+        }
+
+        .copy-btn {
+            background: #2196F3;
+            border: 4px solid #1565C0;
+            padding: 20px 40px;
+            font-size: 0.8em;
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 0 #1565C0;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #1565C0;
+        }
+
+        .copy-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #1565C0;
+        }
+
+        .back-btn {
+            background: #f44336;
+            border: 4px solid #c62828;
+            padding: 20px 40px;
+            font-size: 0.8em;
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 0 #c62828;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #c62828;
+        }
+
+        .back-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #c62828;
+        }
+
+        .copied-message {
+            color: #8BC34A;
+            font-size: 0.7em;
+            opacity: 0;
+            transition: opacity 0.3s;
+            margin-top: 15px;
+        }
+
+        .copied-message.show {
+            opacity: 1;
+        }
+
+        /* Modal de Aviso */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 5px solid #FF9800;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 
+                0 0 50px rgba(255, 152, 0, 0.8),
+                inset 0 0 30px rgba(0, 0, 0, 0.8);
+            animation: modalAppear 0.3s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal h2 {
+            color: #FF9800;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255, 152, 0, 0.8);
+        }
+
+        .modal p {
+            color: #FFC107;
+            font-size: 0.65em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .modal-btn {
+            background: #4CAF50;
+            border: 4px solid #2E7D32;
+            padding: 18px 35px;
+            font-size: 0.7em;
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 0 #2E7D32;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #2E7D32;
+        }
+
+        .modal-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #2E7D32;
+        }
+
+        .modal-btn.cancel {
+            background: #757575;
+            border-color: #424242;
+            box-shadow: 0 5px 0 #424242;
+        }
+
+        .modal-btn.cancel:hover {
+            box-shadow: 0 8px 0 #424242;
+        }
+
+        .modal-btn.cancel:active {
+            box-shadow: 0 3px 0 #424242;
+        }
+
+        @media (max-width: 600px) {
+            .logo { font-size: 1.8em; }
+            .menu-btn { font-size: 0.7em; padding: 20px 35px; }
+            .loading-bar { width: 300px; }
+            .modal { padding: 30px 20px; max-width: 90%; }
+            .modal h2 { font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing-page">
+            <h1>BEM-VINDO!</h1>
+        </div>
+
+        <!-- Tela de Carregamento -->
+        <div id="loading-screen">
+            <h1>CARREGANDO O SITE</h1>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+
+        <!-- Menu Principal -->
+        <div id="main-menu">
+            <div class="logo">
+                ⛏ MINECRAFT ⛏
+            </div>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showUsername()">
+                    MEU GAMERTAG
+                </button>
+                <button class="menu-btn" onclick="showWarning()">
+                    ADICIONAR AMIGO
+                    <span class="btn-subtitle">mim adicione aqui</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Página do Username -->
+        <div id="username-page" class="display-page">
+            <div class="display-box">
+                <div class="display-text" id="username-text">Zeus17688</div>
+                <button class="copy-btn" onclick="copyUsername()">📋 COPIAR</button>
+                <div class="copied-message" id="username-copied">✓ COPIADO!</div>
+            </div>
+            <button class="back-btn" onclick="backToMenu()">← VOLTAR</button>
+        </div>
+    </div>
+
+    <!-- Modal de Aviso -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModalOnOverlay(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h2>⚠️ AVISO ⚠️</h2>
+            <p>Você está saindo deste site para me adicionar no Minecraft. Deseja continuar?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn" onclick="confirmRedirect()">ACEITAR</button>
+                <button class="modal-btn cancel" onclick="closeModal()">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Landing page -> Loading screen -> Main menu
+        setTimeout(function() {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'flex';
+            
+            setTimeout(function() {
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('main-menu').style.display = 'flex';
+            }, 2000);
+        }, 1500);
+
+        function showUsername() {
+            document.getElementById('main-menu').style.display = 'none';
+            document.getElementById('username-page').style.display = 'flex';
+        }
+
+        function backToMenu() {
+            document.getElementById('username-page').style.display = 'none';
+            document.getElementById('main-menu').style.display = 'flex';
+            document.getElementById('username-copied').classList.remove('show');
+        }
+
+        function copyUsername() {
+            var username = 'Zeus17688';
+            
+            // Método 1: Clipboard API moderna
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(username).then(function() {
+                    showCopiedMessage();
+                }).catch(function(err) {
+                    // Se falhar, tenta método alternativo
+                    copyFallback(username);
+                });
+            } else {
+                // Método 2: Fallback para navegadores antigos
+                copyFallback(username);
+            }
+        }
+
+        function copyFallback(text) {
+            var textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopiedMessage();
+            } catch (err) {
+                alert('Erro ao copiar. Por favor, selecione e copie manualmente: Zeus17688');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function showCopiedMessage() {
+            var message = document.getElementById('username-copied');
+            message.classList.add('show');
+            setTimeout(function() {
+                message.classList.remove('show');
+            }, 2000);
+        }
+
+        function showWarning() {
+            document.getElementById('modal-overlay').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target.id === 'modal-overlay') {
+                closeModal();
+            }
+        }
+
+        function confirmRedirect() {
+            window.open('https://launch.minecraft.net/profile/Zeus17688', '_blank');
+            closeModal();
+        }
+    </script>
+</body>
+                  </html>
